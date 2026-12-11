@@ -3,6 +3,14 @@
 Proyecto del curso Sistemas Operativos I (Universidad Privada de Tacna, 2026).
 Une los registros de seguridad de Windows con el tráfico de red para saber quién entra por Escritorio Remoto (RDP), desde dónde y qué hace, y avisa cuando un acceso parece un ataque.
 
+<p align="center">
+  <a href="https://danitaxd.github.io/monitor-rdp-windows/"><img src="https://img.shields.io/badge/SITIO%20WEB-Informe%2C%20manual%20y%20resultados-0F4761?style=for-the-badge" alt="Sitio web del proyecto"></a>
+</p>
+
+<h3 align="center"><a href="https://danitaxd.github.io/monitor-rdp-windows/">🌐 Ir al sitio web del proyecto</a></h3>
+
+<p align="center"><code>https://danitaxd.github.io/monitor-rdp-windows/</code></p>
+
 ## Cómo funciona
 
 1. **WIN-RDP** (Windows Server 2022): `colector.ps1` lee los eventos 4624, 4625, 4634, 4647, 4688 y 4778/4779 y captura el puerto 3389 con TShark. Envía lotes por HTTPS con certificado de cliente (mTLS).
