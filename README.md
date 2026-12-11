@@ -15,7 +15,7 @@ Une los registros de seguridad de Windows con el tráfico de red para saber qui�
 
 | Carpeta | Qué hay |
 |---|---|
-| `investigacion/` | Planteamiento del problema y de la solución. |
+| `investigacion/` | Planteamiento del problema y de la solución, y las fuentes bibliográficas en PDF por tema, con las referencias en APA 7 y su registro de verificación. |
 | `diseno/` | Diagramas finales (arquitectura, red, despliegue, flujo de datos, secuencia RDP, modelo entidad-relación y seguridad), el archivo draw.io y el prototipo de la Unidad II. |
 | `implementacion/codigo/6_ANL-RDP` | Servidor: ingesta, correlador, reglas, tablero, usuarios y sus pruebas (`pruebas/`). |
 | `implementacion/codigo/4.3_WIN-RDP_colector` | Colector de WIN-RDP y sus pruebas Pester. |
