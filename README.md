@@ -21,7 +21,7 @@ Une los registros de seguridad de Windows con el tráfico de red para saber qui�
 | `implementacion/codigo/4.3_WIN-RDP_colector` | Colector de WIN-RDP y sus pruebas Pester. |
 | `implementacion/scripts/` | Pruebas CP-01 a CP-09 de la fase 7, pruebas de conexión de las fases 4 y 5, y el script que copia los cambios a las máquinas virtuales. |
 | `implementacion/configuraciones/` | Creación de la CA y los certificados, de la base y de los permisos. El `nginx.conf` está junto al servidor, porque `iniciar_ingesta.bat` lo copia desde ahí. |
-| `implementacion/evidencias/` | Manifiesto SHA-256 de las capturas. Las capturas están en Drive. |
+| `implementacion/evidencias/` | Manifiesto SHA-256 de las capturas. Las capturas están en el [Drive del equipo](https://drive.google.com/drive/folders/1V78DuOX1EpnoVWrfyK7i5yOwsnV-zUZu?usp=sharing). |
 | `manuales/` | Manual de usuario y manual técnico. |
 | `presentacion/` | Diapositivas de la sustentación. |
 | `docs/` | Página web del proyecto (GitHub Pages). |
