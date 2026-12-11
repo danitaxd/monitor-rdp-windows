@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Monitor RDP en Windows: proyecto de Sistemas Operativos I de la Universidad Privada de Tacna que une los registros de Windows con el tráfico de red para detectar accesos sospechosos por Escritorio Remoto.">
+  <meta name="theme-color" content="#101d2d">
+  <title>Monitor RDP en Windows | Sistemas Operativos I · UPT</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#menu" data-bs-offset="80" tabindex="0">
+  <a class="visually-hidden-focusable saltar" href="#problema">Saltar al contenido</a>
+
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top barra" aria-label="Navegación principal">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
+        <img src="logo.svg" alt="" width="34" height="34"> Monitor RDP
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir el menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#problema">Problema</a></li>
+          <li class="nav-item"><a class="nav-link" href="#investigacion">Investigación</a></li>
+          <li class="nav-item"><a class="nav-link" href="#diseno">Diseño</a></li>
+          <li class="nav-item"><a class="nav-link" href="#implementacion">Implementación</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resultados">Resultados</a></li>
+          <li class="nav-item"><a class="nav-link" href="#conclusiones">Conclusiones</a></li>
+          <li class="nav-item"><a class="nav-link" href="#referencias">Referencias</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- INICIO -->
+    <header id="inicio" class="portada">
+      <div class="container">
+        <div class="row align-items-center g-4 gx-lg-5">
+          <div class="col-lg-6">
+            <p class="curso">Sistemas Operativos I · Universidad Privada de Tacna</p>
+            <h1>Monitor RDP en Windows</h1>
+            <p class="lead">Une lo que ve la red con lo que registra Windows para saber quién entró por Escritorio Remoto, desde dónde, cuándo y si el acceso es sospechoso. Cada alerta explica su puntaje.</p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-menta" href="#implementacion">Ver la implementación</a>
+              <a class="btn btn-outline-light" href="https://github.com/PiereC8/traffic-analyzing-rdp-windows" target="_blank" rel="noopener">Repositorio en GitHub</a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <figure class="alerta" aria-labelledby="alerta-titulo">
+              <div class="alerta-cabeza">
+                <div>
+                  <p class="alerta-id">Alerta AL-018 · caso de prueba</p>
+                  <p id="alerta-titulo" class="alerta-caso">lab-07 desde 10.20.10.10</p>
+                </div>
+                <p class="alerta-nota"><b>90</b><span>/100</span></p>
+              </div>
+              <div class="medidor" role="img" aria-label="Puntaje 90 de 100, prioridad crítica">
+                <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span>
+                <i style="left: 90%"></i>
+              </div>
+              <ul class="motivos">
+                <li><span>5 fallos y luego un éxito</span><b>+50</b></li>
+                <li><span>IP que la cuenta nunca usó</span><b>+15</b></li>
+                <li><span>Privilegios especiales (4672)</span><b>+15</b></li>
+                <li><span>Acceso fuera de horario</span><b>+10</b></li>
+              </ul>
+              <figcaption>Cada punto sale de una regla con versión y enlaza a los eventos que la dispararon. Datos de prueba, cuentas ficticias.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="row g-3 ficha">
+          <div class="col-md-4">
+            <h2 class="h6">Curso</h2>
+            <p>Sistemas Operativos I<br>Docente: Dr. Renzo Alberto Taco Coayla</p>
+          </div>
+          <div class="col-md-4">
+            <h2 class="h6">Ciclo académico</h2>
+            <p>2026-II<br>Escuela Profesional de Ingeniería de Sistemas</p>
+          </div>
+          <div class="col-md-4">
+            <h2 class="h6">Unidad actual</h2>
+            <p>Unidad III: implementación y puesta en producción</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="bloque" aria-labelledby="equipo-titulo">
+      <div class="container">
+        <h2 id="equipo-titulo">Integrantes</h2>
+        <p class="intro">Cada integrante investigó un tema en la Unidad I.</p>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+          <div class="col"><div class="persona"><b>Piere Fabricio Carrillo Quenta</b><span>Seguridad y amenazas</span></div></div>
+          <div class="col"><div class="persona"><b>Dorian Avendaño Casapia</b><span>Tráfico RDP</span></div></div>
+          <div class="col"><div class="persona"><b>Mattias Alessandro Lupaca Calani</b><span>Fundamentos de RDP · director del proyecto</span></div></div>
+          <div class="col"><div class="persona"><b>Dana Milagros Franco Ramos</b><span>Detección y forense</span></div></div>
+          <div class="col"><div class="persona"><b>Fabiana Del Pino</b><span>Herramientas y monitoreo</span></div></div>
+          <div class="col"><div class="persona"><b>Leonel Rivera Chucuya</b><span>Registros y correlación</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEMA -->
+    <section id="problema" class="bloque claro" aria-labelledby="problema-titulo">
+      <div class="container">
+        <h2 id="problema-titulo">Problema</h2>
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-6">
+            <p class="intro">El Escritorio Remoto (RDP) permite entrar a una computadora con Windows desde otra. Las empresas lo usan para soporte, administración de servidores y trabajo a distancia, y también es una puerta de entrada para atacantes.</p>
+            <p>Cuando alguien prueba claves hasta acertar, los intentos quedan en Windows y la conexión queda en la red. Pero cada fuente cuenta solo una parte, y el personal de TI tiene que unirlas a mano. Si nadie las une a tiempo, el intruso puede seguir dentro y robar, borrar o cifrar información.</p>
+            <p>El aviso conjunto sobre el ransomware Akira reportó más de 250 organizaciones afectadas al 1 de enero de 2024 y nombró los servicios expuestos, incluido RDP, entre las vías de acceso inicial (Federal Bureau of Investigation et al., 2024).</p>
+          </div>
+          <div class="col-lg-6">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="card h-100 fuente">
+                  <div class="card-body">
+                    <h3 class="h6">La red muestra</h3>
+                    <p class="mb-1">IP de origen y destino, puertos, hora y volumen.</p>
+                    <p class="falta">No dice qué cuenta era ni si logró entrar.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="card h-100 fuente">
+                  <div class="card-body">
+                    <h3 class="h6">Windows muestra</h3>
+                    <p class="mb-1">Cuenta, éxito o fallo, inicio y cierre de sesión.</p>
+                    <p class="falta">Le faltan datos de la conexión, a veces el puerto.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card mt-3 linea-base">
+              <div class="card-body">
+                <h3 class="h6">Lo medimos en nuestro laboratorio</h3>
+                <p>Cuatro personas unieron a mano un evento de Windows con cinco flujos de red de una captura real.</p>
+                <div class="row text-center g-2">
+                  <div class="col-4"><b>412</b><span>paquetes capturados</span></div>
+                  <div class="col-4"><b>6 min 16 s</b><span>mediana del cruce manual</span></div>
+                  <div class="col-4"><b>2 de 4</b><span>llegaron al estado correcto</span></div>
+                </div>
+                <p class="nota mt-2 mb-0">Muestra pequeña: sirve como referencia, no como demostración general.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="h5 mt-5">Justificación</h3>
+        <div class="row g-3">
+          <div class="col-md-4"><div class="justif"><b>Información</b><p>Un intruso puede robar, borrar, alterar o cifrar archivos.</p></div></div>
+          <div class="col-md-4"><div class="justif"><b>Dinero</b><p>Sistemas detenidos, costo de recuperación o pago de un rescate.</p></div></div>
+          <div class="col-md-4"><div class="justif"><b>Tiempo</b><p>Revisar registros a mano para averiguar qué pasó tarda minutos por cada evento.</p></div></div>
+        </div>
+        <p class="mt-3">El proyecto no impide que un atacante entre ni bloquea conexiones: avisa a tiempo, explica el motivo con evidencia y deja que una persona decida. Así busca reducir el riesgo de esas pérdidas.</p>
+      </div>
+    </section>
+
+    <!-- INVESTIGACIÓN -->
+    <section id="investigacion" class="bloque" aria-labelledby="inv-titulo">
+      <div class="container">
+        <h2 id="inv-titulo">Investigación</h2>
+        <p class="intro">La revisión de la Unidad I abarcó seis temas y 80 artículos y documentos técnicos. Cada hallazgo se convirtió en una decisión de diseño.</p>
+
+        <div class="table-responsive">
+          <table class="table tabla align-middle">
+            <caption>Hallazgos de la literatura y decisión que tomamos</caption>
+            <thead><tr><th scope="col">Tema</th><th scope="col">Hallazgo</th><th scope="col">Decisión de diseño</th><th scope="col">Fuentes clave</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Bases de RDP</th><td>El acceso remoto combina protocolo y controles de entrada.</td><td>Servidor RDP autorizado, NLA, TLS y red segmentada.</td><td>Microsoft (2018a); Souppaya y Scarfone (2016)</td></tr>
+              <tr><th scope="row">Tráfico</th><td>El flujo aporta datos observables aunque esté cifrado.</td><td>Conservar metadatos y dirección del flujo.</td><td>Magaña et al. (2019); Lapczyk y Skillicorn (2020)</td></tr>
+              <tr><th scope="row">Registros</th><td>El contexto de eventos evita investigaciones aisladas.</td><td>Correlación con evidencia trazable y estado de calidad.</td><td>Microsoft (2021a); Hassan et al. (2019)</td></tr>
+              <tr><th scope="row">Amenazas</th><td>RDP puede ser parte de un movimiento lateral.</td><td>Control de acceso y reglas por origen y cuenta.</td><td>T. Bai et al. (2019); Rose et al. (2020)</td></tr>
+              <tr><th scope="row">Monitoreo</th><td>La telemetría del equipo complementa lo que ve la red.</td><td>Captura acotada y tablero con detalle de alertas.</td><td>Smiliotopoulos et al. (2023); Wireshark Foundation (s. f.)</td></tr>
+              <tr><th scope="row">Detección y forense</th><td>El contexto y las pruebas reproducibles facilitan la revisión.</td><td>Reglas con versión y evaluación con casos etiquetados.</td><td>Hassan et al. (2019); Smiliotopoulos et al. (2023)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-6">
+            <h3 class="h5">Lo que falta en los sistemas más cercanos</h3>
+            <p>Comparamos el diseño con NoDoze (Hassan et al., 2019), Wazuh con Suricata (Lisnevskyi et al., 2026), el NDR de Amoretti (2025) y el SIEM de Vaarandi y Mäses (2022). Ninguno hace estas tres cosas, y nuestro monitor sí:</p>
+            <ol class="brechas">
+              <li><b>Cruzar el registro del equipo con el flujo RDP.</b> Así cada conexión queda con su cuenta y su resultado.</li>
+              <li><b>Conservar la asociación dudosa.</b> Si dos intentos coinciden, el vínculo queda pendiente en vez de adivinarse.</li>
+              <li><b>Versionar el puntaje.</b> Cada punto se puede auditar con la regla y los eventos que lo causaron.</li>
+            </ol>
+          </div>
+          <div class="col-lg-6">
+            <h3 class="h5">Tecnologías analizadas</h3>
+            <ul class="list-group list-group-flush tecnologias">
+              <li class="list-group-item"><b>Get-WinEvent con XML</b> en lugar de leer mensajes traducidos: los campos no dependen del idioma.</li>
+              <li class="list-group-item"><b>TShark y Npcap en el servidor</b> en lugar de capturar en otro segmento: se ve el punto de llegada de RDP.</li>
+              <li class="list-group-item"><b>FastAPI y PostgreSQL</b> en lugar de un SIEM empresarial (Elastic, Splunk, Sentinel): esquema y reglas manejables en un laboratorio.</li>
+              <li class="list-group-item"><b>Reglas con versión</b> en lugar de un modelo entrenado: resultados reproducibles con pocos ejemplos etiquetados.</li>
+              <li class="list-group-item"><b>Tablero web con consulta cada 5 s</b> en lugar de un flujo permanente: más simple de autenticar, recuperar y medir.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISEÑO -->
+    <section id="diseno" class="bloque claro" aria-labelledby="diseno-titulo">
+      <div class="container">
+        <h2 id="diseno-titulo">Diseño</h2>
+        <p class="intro">El monitor funciona en cinco pasos, de la evidencia a la persona que decide.</p>
+        <ol class="flujo">
+          <li><b>Recoge</b><span>eventos de Windows y datos de red</span></li>
+          <li><b>Relaciona</b><span>misma IP y equipo, de 15 s antes a 5 s después</span></li>
+          <li><b>Verifica</b><span>confirmado, pendiente o sin asociación</span></li>
+          <li><b>Puntúa</b><span>riesgo de 0 a 100 con 7 reglas</span></li>
+          <li><b>Alerta</b><span>en el tablero; una persona decide</span></li>
+        </ol>
+
+        <div class="row g-4 mt-2">
+          <div class="col-lg-4">
+            <h3 class="h5">Infraestructura</h3>
+            <p>Cuatro máquinas virtuales en Hyper-V, cada una en su propia VLAN, unidas por un firewall:</p>
+            <ul class="lista-sobria">
+              <li><b>CLI-RDP</b> · cliente Windows 11, VLAN 10</li>
+              <li><b>WIN-RDP</b> · servidor RDP con el colector, VLAN 20</li>
+              <li><b>ANL-RDP</b> · analizador, base de datos y tablero, VLAN 30</li>
+              <li><b>FW-RDP</b> · firewall con RRAS entre las VLAN</li>
+              <li><b>Puesto de gestión</b> · el anfitrión, VLAN 40</li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h3 class="h5">Arquitectura</h3>
+            <p>Un pipeline de cuatro capas (captura, transporte, análisis y presentación) con un backend modular en ANL-RDP. El colector guarda una cola durable en WIN-RDP, así que si se corta la red no se pierden eventos.</p>
+          </div>
+          <div class="col-lg-4">
+            <h3 class="h5">Seguridad</h3>
+            <ul class="lista-sobria">
+              <li>El colector solo entra con su certificado (mTLS, F-02).</li>
+              <li>Las personas entran con contraseña y código del teléfono (TOTP).</li>
+              <li>Tres roles: analista, administrador de TI y responsable.</li>
+              <li>El administrador ve seudónimos en vez de cuentas.</li>
+              <li>Auditoría que no se puede borrar ni editar.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="h5 mt-5">Diagramas</h3>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+          <div class="col"><a class="card h-100 diagrama" href="imagenes/arquitectura.png" target="_blank" rel="noopener"><img class="card-img-top" src="imagenes/arquitectura.png" alt="" loading="lazy"><span class="card-body">Arquitectura lógica</span></a></div>
+          <div class="col"><a class="card h-100 diagrama" href="imagenes/flujo-de-datos.png" target="_blank" rel="noopener"><img class="card-img-top" src="imagenes/flujo-de-datos.png" alt="" loading="lazy"><span class="card-body">Flujo de datos</span></a></div>
+          <div class="col"><a class="card h-100 diagrama" href="imagenes/secuencia-rdp.png" target="_blank" rel="noopener"><img class="card-img-top" src="imagenes/secuencia-rdp.png" alt="" loading="lazy"><span class="card-body">Secuencia RDP</span></a></div>
+          <div class="col"><a class="card h-100 diagrama" href="imagenes/modelo-entidad-relacion.png" target="_blank" rel="noopener"><img class="card-img-top" src="imagenes/modelo-entidad-relacion.png" alt="" loading="lazy"><span class="card-body">Modelo entidad-relación</span></a></div>
+          <div class="col"><a class="card h-100 diagrama" href="imagenes/despliegue.png" target="_blank" rel="noopener"><img class="card-img-top" src="imagenes/despliegue.png" alt="" loading="lazy"><span class="card-body">Despliegue</span></a></div>
+          <div class="col"><a class="card h-100 diagrama" href="imagenes/red.png" target="_blank" rel="noopener"><img class="card-img-top" src="imagenes/red.png" alt="" loading="lazy"><span class="card-body">Topología de red</span></a></div>
+          <div class="col"><a class="card h-100 diagrama" href="imagenes/seguridad.png" target="_blank" rel="noopener"><img class="card-img-top" src="imagenes/seguridad.png" alt="" loading="lazy"><span class="card-body">Seguridad</span></a></div>
+          <div class="col">
+            <div class="card h-100 documentos">
+              <div class="card-body">
+                <b>Documentos de diseño</b>
+                <a href="descargas/Diseno_RDP_Windows_Unidad_II.pdf" target="_blank" rel="noopener">Informe de la Unidad II (PDF)</a>
+                <a href="descargas/Diseno_RDP_Windows_Unidad_II.docx" download>Informe de la Unidad II (Word)</a>
+                <a href="descargas/Sustentacion_RDP_Unidad_II_Nueva.pdf" target="_blank" rel="noopener">Presentación (PDF)</a>
+                <a href="https://www.figma.com/proto/h8yUohZU6NVHWTLkb2AYWn?node-id=21-227" target="_blank" rel="noopener">Prototipo en Figma</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPLEMENTACIÓN -->
+    <section id="implementacion" class="bloque" aria-labelledby="impl-titulo">
+      <div class="container">
+        <h2 id="impl-titulo">Implementación</h2>
+        <p class="intro">El laboratorio se arma por fases. Cada paso queda en la bitácora con su captura, el resultado esperado, el observado y si cumple.</p>
+
+        <div class="table-responsive">
+          <table class="table tabla align-middle">
+            <caption>Estado de cada fase</caption>
+            <thead><tr><th scope="col">Fase</th><th scope="col">Qué se hace</th><th scope="col">Estado</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>Anfitrión Hyper-V, imágenes con hash verificado y conmutador virtual.</td><td><span class="badge estado hecho">Hecho en el laboratorio</span></td></tr>
+              <tr><th scope="row">2</th><td>Máquinas virtuales, IP, reglas de firewall F-01 a F-06 y relojes sincronizados.</td><td><span class="badge estado hecho">Hecho en el laboratorio</span></td></tr>
+              <tr><th scope="row">3</th><td>RDP con NLA, auditoría de Windows, TShark y sesiones de prueba (4624, 4625, 4688).</td><td><span class="badge estado hecho">Hecho en el laboratorio</span></td></tr>
+              <tr><th scope="row">4.1–4.3</th><td>PostgreSQL, Python, FastAPI y nginx; CA propia con mTLS; el colector envía eventos y se guardan sin duplicados.</td><td><span class="badge estado hecho">Hecho en el laboratorio</span></td></tr>
+              <tr><th scope="row">4.4</th><td>Correlador: reconstruye sesiones y marca los casos ambiguos.</td><td><span class="badge estado listo">Construido y probado; falta instalarlo</span></td></tr>
+              <tr><th scope="row">5</th><td>Motor de reglas R-01 a R-07 con puntaje de 0 a 100.</td><td><span class="badge estado listo">Construido y probado; falta instalarlo</span></td></tr>
+              <tr><th scope="row">6</th><td>Tablero web con código del teléfono, pantallas por rol, CSV y auditoría.</td><td><span class="badge estado listo">Construido y probado; falta instalarlo</span></td></tr>
+              <tr><th scope="row">7</th><td>Pruebas de aceptación CP-01 a CP-09.</td><td><span class="badge estado pendiente">Pendiente</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-7">
+            <h3 class="h5">Con qué está hecho</h3>
+            <div class="d-flex flex-wrap gap-2 etiquetas">
+              <span>Hyper-V</span><span>Windows Server 2022</span><span>Windows 11</span><span>RRAS</span><span>Get-WinEvent</span><span>TShark / Npcap</span><span>Python 3.12</span><span>FastAPI</span><span>PostgreSQL 16</span><span>nginx con mTLS</span><span>Argon2id</span><span>TOTP</span>
+            </div>
+            <p class="mt-3">Todo funciona sin Internet dentro del laboratorio. El código fuente, los scripts y las configuraciones están en el <a href="https://github.com/PiereC8/traffic-analyzing-rdp-windows" target="_blank" rel="noopener">repositorio</a>.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="card pendiente-card">
+              <div class="card-body">
+                <h3 class="h6">Capturas, evidencias y video</h3>
+                <p class="mb-0">Se publican al cerrar las pruebas de la fase 7. Las capturas que muestran rutas locales o datos personales quedan solo en el Drive del equipo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section id="resultados" class="bloque claro" aria-labelledby="res-titulo">
+      <div class="container">
+        <h2 id="res-titulo">Resultados</h2>
+        <p class="intro">Lo que ya se comprobó, y dónde. Las métricas de aceptación salen de la fase 7.</p>
+
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-3"><div class="cifra"><b>90</b><span>puntaje de AL-018, como en el diseño</span><small>pruebas automáticas</small></div></div>
+          <div class="col-md-6 col-lg-3"><div class="cifra"><b>0</b><span>alertas en un acceso normal</span><small>pruebas automáticas</small></div></div>
+          <div class="col-md-6 col-lg-3"><div class="cifra"><b>134</b><span>pruebas automáticas que pasan</span><small>equipo de desarrollo</small></div></div>
+          <div class="col-md-6 col-lg-3"><div class="cifra"><b>3 + 1 + 3</b><span>aceptados, rechazado y duplicados en la ingesta</span><small>laboratorio, paso 4.3</small></div></div>
+        </div>
+
+        <ul class="lista-sobria mt-4">
+          <li>Un password spraying contra 5 cuentas obtuvo 55 puntos (prioridad alta).</li>
+          <li>Al cambiar una regla se crea una versión nueva; al restituirla, la alerta vuelve a su puntaje sin reescribir el historial.</li>
+          <li>El servidor rechaza al colector sin certificado o con un certificado de otra autoridad (laboratorio, paso 4.2).</li>
+        </ul>
+
+        <h3 class="h5 mt-5">Pruebas de aceptación</h3>
+        <div class="table-responsive">
+          <table class="table tabla align-middle">
+            <caption>Casos de prueba y criterio que deben cumplir</caption>
+            <thead><tr><th scope="col">Caso</th><th scope="col">Qué se prueba</th><th scope="col">Criterio de aceptación</th><th scope="col">Estado</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">CP-01</th><td>Eventos y flujo</td><td>Identificadores y extremos coinciden con la bitácora.</td><td><span class="badge estado pendiente">Pendiente</span></td></tr>
+              <tr><th scope="row">CP-02</th><td>Ciclo de sesión</td><td>Todas las transiciones esperadas se reflejan.</td><td><span class="badge estado pendiente">Pendiente</span></td></tr>
+              <tr><th scope="row">CP-03</th><td>Proceso y ambigüedad</td><td>Cero asociaciones falsas en ambos casos controlados.</td><td><span class="badge estado pendiente">Pendiente</span></td></tr>
+              <tr><th scope="row">CP-04</th><td>Motor de reglas</td><td>Detección ≥ 90 %, falsos positivos ≤ 10 %, AL-018 = 90.</td><td><span class="badge estado pendiente">Pendiente</span></td></tr>
+              <tr><th scope="row">CP-05</th><td>Cola y carga</td><td>30 000 eventos únicos en ≤ 30 min tras un corte, sin pérdida ni duplicados.</td><td><span class="badge estado pendiente">Pendiente</span></td></tr>
+              <tr><th scope="row">CP-06</th><td>Roles y auditoría</td><td>Cero accesos con código inválido o fuera del rol; exportación auditada.</td><td><span class="badge estado pendiente">Pendiente</span></td></tr>
+              <tr><th scope="row">CP-07</th><td>Recuperación</td><td>RPO ≤ 24 h, RTO ≤ 2 h y puntaje previo reproducido.</td><td><span class="badge estado pendiente">Pendiente</span></td></tr>
+              <tr><th scope="row">CP-08</th><td>Usabilidad</td><td>Al menos 4 de 5 participantes completan la tarea en ≤ 2 min.</td><td><span class="badge estado pendiente">Pendiente</span></td></tr>
+              <tr><th scope="row">CP-09</th><td>Rendimiento</td><td>Disponibilidad ≥ 99 %; p95 de extremo a extremo ≤ 20 s y de consulta ≤ 2 s.</td><td><span class="badge estado pendiente">Pendiente</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="nota">Detección = VP / (VP + FN); falsos positivos = FP / (FP + VN), sobre 20 escenarios de ataque y 20 normales etiquetados antes de ejecutar. La meta de 2 minutos de CP-08 se compara con los 6 min 16 s del cruce manual.</p>
+      </div>
+    </section>
+
+    <!-- CONCLUSIONES -->
+    <section id="conclusiones" class="bloque" aria-labelledby="con-titulo">
+      <div class="container">
+        <h2 id="con-titulo">Conclusiones</h2>
+        <p class="intro">Preliminares: se cierran con los resultados de la fase 7.</p>
+        <div class="row g-3">
+          <div class="col-lg-6"><div class="conclusion"><p>Unir el registro de Windows con el flujo de red es posible con una regla simple: misma IP y equipo dentro de una ventana de 15 s antes a 5 s después.</p></div></div>
+          <div class="col-lg-6"><div class="conclusion"><p>Marcar un vínculo como pendiente cuando la evidencia no alcanza evita alertas basadas en un emparejamiento adivinado.</p></div></div>
+          <div class="col-lg-6"><div class="conclusion"><p>Las reglas con versión hacen que cada puntaje se pueda reproducir y explicar: el motor da a AL-018 los mismos 90 puntos que fijó el diseño.</p></div></div>
+          <div class="col-lg-6"><div class="conclusion"><p>La seguridad tiene que entrar desde el principio: certificado para el colector, segundo factor para las personas, roles y una auditoría que no se puede editar.</p></div></div>
+        </div>
+        <p class="mt-4"><b>Limitaciones.</b> El correlador, las reglas y el tablero se comprobaron con datos de prueba fuera del laboratorio. La detección con eventos reales, la carga y la usabilidad se miden en la fase 7. El monitor no bloquea ataques ni recupera archivos.</p>
+      </div>
+    </section>
+
+    <!-- REFERENCIAS -->
+    <section id="referencias" class="bloque claro" aria-labelledby="ref-titulo">
+      <div class="container">
+        <h2 id="ref-titulo">Referencias</h2>
+        <p class="intro">Fuentes principales citadas en este sitio, en formato APA 7. La lista completa está en el informe y en el <a href="https://github.com/PiereC8/traffic-analyzing-rdp-windows/blob/main/Entrega_Unidad_II_V11/05_Fuentes/Referencias_APA_7_V11.txt" target="_blank" rel="noopener">repositorio</a>.</p>
+        <ol class="referencias">
+          <li>Amoretti, A. (2025). <i>Implementation and testing of an open source NDR solution</i> [Tesis de maestría, Politecnico di Torino]. WebThesis. <a href="https://webthesis.biblio.polito.it/37915/">https://webthesis.biblio.polito.it/37915/</a></li>
+          <li>Bai, T., Bian, H., Abou Daya, A., Salahuddin, M. A., Limam, N., &amp; Boutaba, R. (2019). A machine learning approach for RDP-based lateral movement detection. En <i>2019 IEEE 44th Conference on Local Computer Networks (LCN)</i> (pp. 242-245). IEEE. <a href="https://doi.org/10.1109/LCN44214.2019.8990853">https://doi.org/10.1109/LCN44214.2019.8990853</a></li>
+          <li>Federal Bureau of Investigation, Cybersecurity and Infrastructure Security Agency, Europol's European Cybercrime Centre, &amp; National Cyber Security Centre of the Netherlands. (2024, 18 de abril). <i>#StopRansomware: Akira ransomware</i> (Aviso AA24-109A). <a href="https://www.cisa.gov/sites/default/files/2024-04/aa24-109a-stopransomware-akira-ransomware_2.pdf">https://www.cisa.gov/sites/default/files/2024-04/aa24-109a-stopransomware-akira-ransomware_2.pdf</a></li>
+          <li>Hassan, W. U., Guo, S., Li, D., Chen, Z., Jee, K., Li, Z., &amp; Bates, A. (2019). NoDoze: Combatting threat alert fatigue with automated provenance triage. En <i>Proceedings of the Network and Distributed System Security Symposium (NDSS 2019)</i>. Internet Society. <a href="https://doi.org/10.14722/ndss.2019.23349">https://doi.org/10.14722/ndss.2019.23349</a></li>
+          <li>Lapczyk, L., &amp; Skillicorn, D. B. (2020). <i>Activity detection from encrypted Remote Desktop Protocol traffic</i> [Prepublicación]. arXiv. <a href="https://doi.org/10.48550/arXiv.2008.02685">https://doi.org/10.48550/arXiv.2008.02685</a></li>
+          <li>Lisnevskyi, R., Amanzholova, S., Akhmetzhanova, J., Ikembayeva, A., &amp; Naumova, D. (2026). Development of an integrated network threat detection system based on Wazuh, Suricata and Telegram Bot. En K. Kolesnikova &amp; M. Ipalakova (Eds.), <i>Proceedings of the Workshop on Cybersecurity, Infocommunication Systems and Networks 2025</i> (Vol. 4180). CEUR Workshop Proceedings. <a href="https://ceur-ws.org/Vol-4180/Paper3.pdf">https://ceur-ws.org/Vol-4180/Paper3.pdf</a></li>
+          <li>Magaña, E., Sesma, I., Morató, D., &amp; Izal, M. (2019). Remote access protocols for Desktop-as-a-Service solutions. <i>PLOS ONE, 14</i>(1), Artículo e0207512. <a href="https://doi.org/10.1371/journal.pone.0207512">https://doi.org/10.1371/journal.pone.0207512</a></li>
+          <li>Microsoft. (2018a, 31 de mayo). <i>Remote Desktop Protocol</i>. Microsoft Learn. <a href="https://learn.microsoft.com/en-us/windows/win32/termserv/remote-desktop-protocol">https://learn.microsoft.com/en-us/windows/win32/termserv/remote-desktop-protocol</a></li>
+          <li>Microsoft. (2021a, 6 de septiembre). <i>Audit logon</i>. Microsoft Learn. <a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-logon">https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-logon</a></li>
+          <li>Rose, S., Borchert, O., Mitchell, S., &amp; Connelly, S. (2020). <i>Zero trust architecture</i> (NIST Special Publication 800-207). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.SP.800-207">https://doi.org/10.6028/NIST.SP.800-207</a></li>
+          <li>Smiliotopoulos, C., Kambourakis, G., &amp; Barbatsalou, K. (2023). On the detection of lateral movement through supervised machine learning and an open-source tool to create turnkey datasets from Sysmon logs. <i>International Journal of Information Security, 22</i>(6), 1893-1919. <a href="https://doi.org/10.1007/s10207-023-00725-8">https://doi.org/10.1007/s10207-023-00725-8</a></li>
+          <li>Souppaya, M., &amp; Scarfone, K. (2016). <i>Guide to enterprise telework, remote access, and bring your own device (BYOD) security</i> (NIST Special Publication 800-46, revisión 2). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.SP.800-46r2">https://doi.org/10.6028/NIST.SP.800-46r2</a></li>
+          <li>Vaarandi, R., &amp; Mäses, S. (2022). How to build a SOC on a budget. En <i>2022 IEEE International Conference on Cyber Security and Resilience (CSR)</i> (pp. 171-177). IEEE. <a href="https://doi.org/10.1109/CSR54599.2022.9850281">https://doi.org/10.1109/CSR54599.2022.9850281</a></li>
+          <li>Wireshark Foundation. (s. f.). <i>tshark(1)</i>. Wireshark User's Guide. <a href="https://www.wireshark.org/docs/man-pages/tshark.html">https://www.wireshark.org/docs/man-pages/tshark.html</a></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="container d-flex flex-wrap justify-content-between gap-3">
+      <p class="mb-0"><img src="logo.svg" alt="" width="22" height="22"> Monitor RDP en Windows · Universidad Privada de Tacna · 2026</p>
+      <p class="mb-0"><a href="https://github.com/PiereC8/traffic-analyzing-rdp-windows" target="_blank" rel="noopener">GitHub</a> · <a href="https://drive.google.com/drive/folders/1Vg1ablKRYeeNLUIzI-96Wys8z7t1Pn-Q?usp=sharing" target="_blank" rel="noopener">Google Drive</a> · <a href="#inicio">Volver arriba</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script>
+    // En el celular, cerrar el menú al elegir una sección para que no tape el contenido.
+    document.querySelectorAll("#menu .nav-link").forEach(function (a) {
+      a.addEventListener("click", function () { bootstrap.Collapse.getOrCreateInstance("#menu", { toggle: false }).hide(); });
+    });
+  </script>
+</body>
+</html>

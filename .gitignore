@@ -1,0 +1,11 @@
+# Secretos del laboratorio: nunca al repositorio
+*.key
+*.pfx
+*.p12
+*.pem
+pgpass.conf
+# Generados
+__pycache__/
+*.pyc
+*.dump
+*.pcapng

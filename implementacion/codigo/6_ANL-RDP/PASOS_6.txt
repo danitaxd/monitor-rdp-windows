@@ -1,0 +1,57 @@
+PASO 6 - TABLERO (6.1 TOTP, 6.2 recorrer pantallas, 6.3 exportar CSV y auditoria)
+==================================================================================
+
+Esta carpeta ya trae todo lo de 4.4 y 5.1 (ingesta, correlador y reglas) mas el tablero.
+Usar solo cuentas ficticias. No capturar contrasenas, codigos ni la pantalla que muestra la clave del telefono.
+
+1. Pasar los archivos (desde la laptop, como siempre)
+   - Copy-Item de la carpeta 6_ANL-RDP a C:\instaladores de ANL-RDP.
+   - Copy-Item de la carpeta paquetes a C:\instaladores (trae 5 archivos nuevos: argon2_cffi, argon2_cffi_bindings,
+     cffi, pycparser y cryptography).
+
+2. Paquetes nuevos (consola de ANL-RDP)
+   "C:\Program Files\Python312\python.exe" -m pip install --no-index --find-links C:\instaladores\paquetes argon2-cffi cryptography
+   Debe terminar en "Successfully installed argon2-cffi-25.1.0 ... cryptography-51.0.1 ...".
+
+3. Tablas del tablero (pgAdmin, base rdp_monitor, conectado como postgres)
+   Abrir crear_tablas_tablero.sql y F5. La consulta del final debe dar: 3 tablas, 0 usuarios, y la auditoria
+   con insert = t, update = f, delete = f (la aplicacion no puede borrar ni cambiar la auditoria).
+   Antes deben estar crear_tablas_correlador.sql y crear_tablas_reglas.sql (paso 5.1).
+   Si la base ya tenia las tablas del tablero de antes del 08/12: abrir quitar_columnas_sin_uso.sql y F5 (debe dar 0).
+
+4. Arrancar (doble clic en iniciar_ingesta.bat de esta carpeta)
+   Copia la aplicacion y la carpeta tablero a C:\rdp\app y el nginx.conf nuevo, que tiene dos puertas en el 443:
+   ingesta.rdp.lab / 10.20.30.10 con certificado de cliente (como antes) y monitor.rdp.lab para el navegador.
+
+5. Usuarios (doble clic en crear_usuario.bat) - paso 6.1
+   - La primera vez crea C:\rdp\app\clave_totp.key (cifra las claves del telefono; no borrarla).
+   - Opcion 1 y crear tres cuentas ficticias, una por rol: analista, administrador (TI) y responsable.
+   - La contrasena (12 caracteres o mas) no se ve al escribir.
+   - En el telefono: escanear el QR que sale en la consola (camara del iPhone o la aplicacion de
+     autenticacion). Si no lo lee: agregar cuenta > introducir clave > tipo basada en tiempo.
+     Escribir el codigo que muestra para confirmar.
+     Esa pantalla NO se captura; despues de Enter se borra.
+   - Opcion 4 muestra los usuarios (esa si se puede capturar).
+   - Opcion 2 revoca y opcion 3 da una clave nueva si se pierde el telefono.
+
+6. Firewall de Windows de ANL-RDP: dejar entrar a la laptop al 443
+   wf.msc > Reglas de entrada > la regla del 443 (IngestaHTTPS) > Propiedades > Ambito >
+   Direccion IP remota > Agregar 10.20.40.10 (queda 10.20.20.10 y 10.20.40.10). Aceptar.
+
+7. En la laptop (una sola vez)
+   - Bloc de notas como administrador > abrir C:\Windows\System32\drivers\etc\hosts > agregar la linea
+       10.20.30.10   monitor.rdp.lab
+   - Doble clic en C:\ca-lab\ca-lab.crt > Instalar certificado > Usuario actual >
+     Colocar en: Entidades de certificacion raiz de confianza. (Es otro cambio a registrar; se deshace al final.)
+   - Abrir Edge o Chrome en https://monitor.rdp.lab
+
+8. Pruebas de la guia
+   6.1  Entrar con cada rol: usuario + contrasena y luego el codigo. Probar tambien un codigo mal (sale el aviso)
+        y el mismo codigo dos veces (dice "ese codigo ya se uso").
+   6.2  Analista: Resumen, Conexiones (filtros), Sesiones > Cronologia, Alertas > detalle > Revision (estado y nota).
+        Administrador: Resumen, Conexiones (las cuentas salen como cuenta-xxxxxx) y Fuentes.
+        Responsable: Reglas (cambiar una regla y luego Restituir), Reportes y Auditoria.
+   6.3  Reportes > Contar filas y Descargar CSV. En Auditoria (responsable) se ve la exportacion con "N filas".
+   Para tener datos: probar_reglas.ps1 en WIN-RDP (paso 5.1) antes de mirar Alertas.
+
+9. Al terminar las pruebas: limpiar_prueba.sql en pgAdmin (no borra usuarios ni auditoria).

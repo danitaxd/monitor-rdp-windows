@@ -1,0 +1,15 @@
+PASO 4.3 - COLECTOR REAL EN WIN-RDP
+===================================
+Antes: en ANL-RDP correr limpiar_prueba.sql (borra los datos de prueba) y tener iniciar_ingesta.bat en marcha.
+
+1. Copiar esta carpeta a C:\instaladores de WIN-RDP (Copy-Item -ToSession, como siempre).
+2. En WIN-RDP: clic derecho en iniciar_colector.bat > Ejecutar como administrador.
+   La ventana "Colector RDP" debe decir "se empieza despues del EventRecordID ..." y "TShark capturando".
+   Busca la tarjeta "Ethernet" de tshark -D. Si dice que no la encuentra, muestra la lista; arrancar con
+   colector.ps1 -Interfaz <nombre entre parentesis o numero de esa lista>.
+3. Desde CLI-RDP: mstsc /v:10.20.20.10, entrar con una cuenta de laboratorio y cerrar sesion.
+   En la ventana del colector deben salir "envio colector: N aceptados" y "envio sensor: 1 aceptados".
+4. En WIN-RDP: Visor de eventos > Security > el 4624 > Detalles > Vista XML > anotar EventRecordID.
+5. En ANL-RDP: pgAdmin, consultar_ingesta.sql, bloque 2: el record_id debe ser el mismo. Captura de las dos pantallas.
+6. Para parar: clic derecho en detener_colector.bat > Ejecutar como administrador.
+No capturar contrasenas. Crea la carpeta C:\rdp\colector (cola, estado y capturas de 30 s que se borran al enviarse).

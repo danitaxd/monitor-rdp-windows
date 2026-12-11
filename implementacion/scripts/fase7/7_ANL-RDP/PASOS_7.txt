@@ -1,0 +1,64 @@
+FASE 7 - PRUEBAS OFICIALES CP-01 A CP-09
+=========================================
+Antes: actualizar_laboratorio.bat (como administrador) en la PC del laboratorio copia 7_ANL-RDP a ANL-RDP y 7_WIN-RDP
+a WIN-RDP (C:\instaladores\...). La ingesta de ANL-RDP y el colector de WIN-RDP en marcha. Las capturas van a la bitacora
+como siempre; los .csv y .txt que dejan los scripts quedan en C:\evidencia de cada VM. La hoja planilla_fase7.xlsx
+(en la laptop) es para las pruebas a mano: lo amarillo se llena.
+
+ORDEN RECOMENDADO (cada prueba ensucia la base para la siguiente):
+  CP-01, CP-02, CP-03 -> CP-06 -> CP-04 -> CP-08 -> CP-05 -> limpiar -> CP-09 -> limpiar -> CP-07
+
+RELOJ (antes de CP-01, CP-05 y CP-09), en la PowerShell de la PC del laboratorio con las sesiones $sW y $sA:
+    Invoke-Command -Session $sW,$sA { [DateTime]::UtcNow.ToString('HH:mm:ss.fff') }
+  Deben diferir 2 s o menos. Si WIN-RDP se atraso: Invoke-Command -Session $sW { w32tm /resync /force } y medir otra vez.
+  Si el reloj de WIN-RDP se corrigio despues de arrancar el colector, reiniciar el colector (iniciar_colector.bat).
+
+CP-01, CP-02, CP-03 (a mano, hoja "CP-01 a CP-03")
+  Lo que dice la hoja, desde CLI-RDP con lab-02. Para CP-01, la captura aparte en WIN-RDP (CMD como administrador):
+    "C:\Program Files\Wireshark\tshark.exe" -i 4 --time-stamp-type host_lowprec -f "tcp port 3389" -a duration:180 -w C:\evidencia\cp01.pcapng
+  (el colector borra las suyas al enviarlas). La ventana del colector debe decir "Hora de los paquetes: la de Windows
+  en cada paquete (host_lowprec)"; sin esa linea, los flujos se corren si el reloj se corrige y el intento sale sin asociacion.
+
+CP-06 (a mano en la laptop, hoja "CP-06")
+  3 casos de MFA y 12 direcciones escritas a mano con el rol que no corresponde. Cada una debe dar 401 o 403.
+
+CP-04 (40 escenarios etiquetados)
+  1. WIN-RDP: doble clic en C:\instaladores\7_WIN-RDP\cp04_escenarios.bat.
+     Lo primero que hace es guardar las etiquetas en C:\evidencia\cp04_etiquetas_<tanda>.csv (captura: son "antes").
+     Todos los lotes deben decir HTTP 200 y 0 invalidos.
+  2. Esperar unos 10 s. ANL-RDP, pgAdmin, base rdp_monitor: abrir C:\instaladores\7_ANL-RDP\cp04_matriz.sql y F5.
+     41 filas: los 40 escenarios (VP, FN, FP, VN) y Total.
+  Aprueba si: deteccion 90 % o mas, falsos positivos 10 % o menos y la columna score de Total (A20, AL-018) = 90.
+
+CP-08 (usabilidad, hoja "CP-08") - con los datos de CP-04 todavia en la base (la alerta de 90 es la de A20)
+  5 participantes P1 a P5, sin nombres. Cronometro: de sentarse frente al tablero a abrir la evidencia de la alerta de 90.
+
+CP-05 (corte de HTTPS 10 min a 50 eventos/s)
+  1. WIN-RDP: clic derecho en C:\instaladores\7_WIN-RDP\cp05_corte_y_carga.bat > Ejecutar como administrador.
+     Bloquea la salida a 10.20.30.10:443, genera 30 000 registros en 10 min en la cola del colector, quita el bloqueo
+     y espera a que la cola se vacie. En la ventana del colector se ven los envios fallidos y despues los lotes.
+     NO cerrar la ventana hasta que diga "Terminado". Si se cerro a la mitad: cp05_quitar_corte.bat (como administrador).
+  2. ANL-RDP, pgAdmin: cp05_cp09_resultados.sql y F5 (fila CP05).
+  Aprueba si: recibidos = 30000, duplicados = 0, rechazados = 0 y minutos_total 30 o menos.
+
+LIMPIAR: ANL-RDP, pgAdmin: C:\instaladores\6_ANL-RDP\limpiar_prueba.sql y F5. Borra todo lo de prueba/ (CP-04 y CP-05):
+  el correlador recalcula toda la evidencia en cada vuelta, y con 30 000 de sobra CP-09 saldria peor de lo real.
+
+CP-09 (50 eventos/s 10 min con sondeo cada 5 s)
+  1. ANL-RDP: doble clic en C:\instaladores\7_ANL-RDP\cp09_sondeo.bat (120 sondeos del Resumen, 10 min).
+  2. Enseguida, WIN-RDP: clic derecho en C:\instaladores\7_WIN-RDP\cp09_carga.bat > Ejecutar como administrador.
+  3. Al terminar los dos: captura del final de cp09_sondeo (validos, p95 de la consulta, CPU y disco) y, en pgAdmin,
+     cp05_cp09_resultados.sql y F5 (fila CP09).
+  Aprueba si: 119 de 120 sondeos validos, p95 de la consulta 2 s o menos y p95_tablero_s 20 s o menos.
+  Las latencias restan horas de WIN-RDP y ANL-RDP: valen si el desfase de reloj de CP-01 es de 2 s o menos.
+
+CP-07 (respaldo y restauracion)
+  1. ANL-RDP: detener_ingesta.bat (para que no lleguen registros entre el respaldo y el conteo).
+  2. Doble clic en C:\instaladores\7_ANL-RDP\cp07_respaldo.bat. Pide la contrasena de postgres (no se ve; no va en la captura).
+     Hace pg_dump -Fc en C:\respaldos, su SHA-256, lo restaura en la base aparte rdp_restaurada y compara las filas
+     de 13 tablas. Al final: tiempo total y "0 tabla(s) distintas".
+  3. iniciar_ingesta.bat. En el tablero, con la cuenta de responsable: Reglas > cambiar una regla (nueva version) y
+     despues revertirla, con cronometro. Captura de la version anterior otra vez vigente.
+  Aprueba si: restauracion con 0 tablas distintas, RTO 2 h o menos (es el tiempo total) y regla revertida en 10 min o menos.
+  RPO 24 h: se cumple con un respaldo diario; programarlo es parte de los servicios permanentes (D-02, pendiente).
+  rdp_restaurada se puede borrar despues en pgAdmin (clic derecho > Delete); el script la vuelve a crear si se repite.

@@ -1,0 +1,144 @@
+/* Tema sobre Bootstrap 5.3: mismos colores del sitio anterior y del tablero (azul noche y menta). */
+:root {
+  --noche: #101d2d;
+  --panel: #15273a;
+  --tinta: #132336;
+  --tenue: #475969;
+  --papel: #fbfcfa;
+  --papel-2: #eef3f0;
+  --menta: #a7f5c7;
+  --verde: #12604b;
+  --linea: #d8e1dd;
+  --coral: #ff7a70;
+  --bs-body-font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --bs-body-color: var(--tinta);
+  --bs-body-bg: var(--papel);
+  --bs-link-color-rgb: 18, 96, 75;
+  --bs-link-hover-color-rgb: 14, 73, 57;
+}
+h1, h2, h3, .h5, .h6, .navbar-brand { font-family: Bahnschrift, "Segoe UI", system-ui, sans-serif; letter-spacing: -.01em; }
+:focus-visible { outline: 3px solid #3aad86; outline-offset: 3px; }
+html { scroll-padding-top: 72px; }
+.saltar { position: absolute; z-index: 2000; background: #fff; padding: 8px 12px; }
+
+/* Barra */
+.barra { background: var(--noche); border-bottom: 1px solid #ffffff1f; }
+.barra .navbar-brand { font-weight: 600; }
+.barra .nav-link { color: #c9d6e2; font-size: .92rem; }
+.barra .nav-link:hover, .barra .nav-link.active { color: var(--menta); }
+
+/* Portada */
+.portada {
+  color: #fff;
+  background-color: var(--noche);
+  background-image: radial-gradient(ellipse at 85% 15%, #21463f 0%, transparent 55%);
+  padding: clamp(48px, 8vw, 96px) 0 40px;
+}
+.portada .curso { color: var(--menta); font-size: .95rem; margin-bottom: 10px; }
+.portada h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 700; line-height: 1.02; }
+.portada .lead { color: #d4e0ed; max-width: 46ch; margin-top: 18px; }
+.btn-menta { --bs-btn-bg: var(--menta); --bs-btn-color: var(--noche); --bs-btn-border-color: var(--menta); --bs-btn-hover-bg: #c6fadb; --bs-btn-hover-border-color: #c6fadb; --bs-btn-hover-color: var(--noche); font-weight: 600; }
+
+/* La alerta de la portada: el elemento que identifica al proyecto */
+.alerta { margin: 0; background: var(--panel); border: 1px solid #3a5a68; border-left: 5px solid var(--coral); border-radius: 14px; padding: clamp(18px, 3vw, 28px); box-shadow: 0 24px 60px #030a1366; }
+.alerta-cabeza { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.alerta-id { color: #9fb3c4; font-size: .85rem; margin: 0; }
+.alerta-caso { font-size: 1.15rem; font-weight: 600; margin: 2px 0 0; }
+.alerta-nota { margin: 0; line-height: 1; white-space: nowrap; }
+.alerta-nota b { font: 700 3.4rem/1 Bahnschrift, "Segoe UI", sans-serif; color: var(--coral); }
+.alerta-nota span { color: #9fb3c4; font-size: 1rem; }
+.medidor { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin: 18px 0 16px; }
+.medidor span { height: 6px; border-radius: 3px; }
+.medidor .b1 { background: #6fe0cf; } .medidor .b2 { background: #f2d36b; } .medidor .b3 { background: #f2a24b; } .medidor .b4 { background: var(--coral); }
+.medidor i { position: absolute; top: -5px; width: 3px; height: 16px; background: #fff; border-radius: 2px; transform: translateX(-50%); }
+.motivos { list-style: none; padding: 0; margin: 0; }
+.motivos li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid #ffffff1a; }
+.motivos b { color: var(--menta); font-variant-numeric: tabular-nums; }
+.alerta figcaption { color: #9fb3c4; font-size: .82rem; margin-top: 12px; }
+.ficha { margin-top: 48px; padding-top: 24px; border-top: 1px solid #ffffff22; }
+.ficha h2 { color: var(--menta); font-weight: 600; margin-bottom: 4px; }
+.ficha p { color: #d4e0ed; margin: 0; font-size: .95rem; }
+
+/* Bloques */
+.bloque { padding: clamp(48px, 7vw, 88px) 0; }
+.bloque.claro { background: var(--papel-2); }
+.bloque h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); font-weight: 700; margin-bottom: 12px; }
+.intro { color: var(--tenue); font-size: 1.08rem; max-width: 70ch; margin-bottom: 24px; }
+.nota { color: var(--tenue); font-size: .88rem; }
+.persona { height: 100%; padding: 14px 16px; border: 1px solid var(--linea); border-radius: 10px; background: #fff; }
+.persona b { display: block; }
+.persona span { color: var(--tenue); font-size: .9rem; }
+
+/* Problema */
+.fuente { border-color: var(--linea); }
+.fuente .falta { color: #9a3b33; font-size: .92rem; margin: 0; }
+.linea-base { background: var(--noche); color: #fff; border: 0; }
+.linea-base b { display: block; font: 700 1.5rem/1.2 Bahnschrift, "Segoe UI", sans-serif; color: var(--menta); }
+.linea-base span { font-size: .82rem; color: #c0cdda; }
+.linea-base .nota { color: #9fb3c4; }
+.justif { height: 100%; padding: 16px; border-left: 4px solid var(--verde); background: #fff; border-radius: 6px; }
+.justif p { margin: 4px 0 0; color: var(--tenue); }
+
+/* Tablas */
+.tabla { --bs-table-bg: #fff; border: 1px solid var(--linea); }
+.tabla caption { caption-side: top; color: var(--tenue); padding-top: 0; }
+.tabla thead th { background: var(--noche); color: #fff; font-weight: 600; }
+.tabla tbody th { white-space: nowrap; }
+.estado { font-weight: 600; white-space: normal; text-align: left; }
+.estado.hecho { background: #d5f3e3; color: #0e4939; }
+.estado.listo { background: #fdeccc; color: #6b4300; }
+.estado.pendiente { background: #e7ebef; color: #3b4b5a; }
+
+/* Investigación */
+.brechas { padding-left: 1.2rem; }
+.brechas li { margin-bottom: 10px; }
+.tecnologias .list-group-item { background: transparent; padding-left: 0; }
+
+/* Diseño: los cinco pasos sí son una secuencia, por eso van numerados */
+.flujo { list-style: none; counter-reset: paso; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 0; margin: 0; }
+.flujo li { counter-increment: paso; padding: 16px; background: var(--noche); color: #fff; border-radius: 10px; position: relative; }
+.flujo li::before { content: counter(paso); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--menta); color: var(--noche); font-weight: 700; font-size: .85rem; margin-bottom: 8px; }
+.flujo b { display: block; font-size: 1.1rem; }
+.flujo span { color: #c0cdda; font-size: .88rem; }
+.lista-sobria { padding-left: 1.1rem; }
+.lista-sobria li { margin-bottom: 6px; }
+.diagrama { text-decoration: none; color: var(--tinta); border-color: var(--linea); overflow: hidden; }
+.diagrama img { aspect-ratio: 4 / 3; object-fit: contain; background: #fff; padding: 8px; border-bottom: 1px solid var(--linea); }
+.diagrama:hover { border-color: var(--verde); }
+.diagrama .card-body { display: block; font-weight: 600; padding: 10px 14px; }
+.documentos { background: var(--noche); color: #fff; border: 0; }
+.documentos b { display: block; color: var(--menta); margin-bottom: 8px; }
+.documentos a { display: block; color: #e3ebf2; padding: 4px 0; }
+
+/* Implementación */
+.etiquetas span { padding: 5px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--linea); font-size: .9rem; }
+.pendiente-card { border: 1px dashed #98b5aa; background: #fff; }
+
+/* Resultados */
+.cifra { height: 100%; padding: 18px; background: #fff; border: 1px solid var(--linea); border-radius: 10px; }
+.cifra b { display: block; font: 700 2.2rem/1.1 Bahnschrift, "Segoe UI", sans-serif; color: var(--verde); }
+.cifra span { display: block; margin-top: 4px; }
+.cifra small { color: var(--tenue); }
+
+/* Conclusiones y referencias */
+.conclusion { height: 100%; padding: 18px 20px; border-left: 4px solid var(--menta); background: var(--panel); color: #e3ebf2; border-radius: 6px; }
+.conclusion p { margin: 0; }
+.referencias { padding-left: 1.3rem; max-width: 95ch; }
+.referencias li { margin-bottom: 10px; padding-left: 4px; }
+.referencias a { word-break: break-all; }
+
+/* Pie */
+.pie { background: var(--noche); color: #c9d6e2; padding: 22px 0; font-size: .92rem; }
+.pie a { color: var(--menta); }
+.pie img { vertical-align: -5px; margin-right: 6px; }
+
+@media (max-width: 991px) {
+  .flujo { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 575px) {
+  .flujo { grid-template-columns: 1fr; }
+  .alerta-nota b { font-size: 2.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

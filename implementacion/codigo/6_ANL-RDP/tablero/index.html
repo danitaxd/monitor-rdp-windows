@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor RDP</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="acceso" class="acceso" hidden>
+  <form id="form-clave" class="tarjeta caja-acceso" autocomplete="on">
+    <div class="marca-acceso"><img src="logo.svg" alt="" width="40" height="40"><h1>Monitor RDP</h1></div>
+    <p class="sub">Laboratorio de la UPT. Entra con tu contraseña y luego con el código del teléfono.</p>
+    <label>Usuario <input name="usuario" autocomplete="username" required maxlength="32" autocapitalize="none" spellcheck="false"></label>
+    <label>Contraseña <input name="clave" type="password" autocomplete="current-password" required maxlength="256"></label>
+    <button type="submit" class="boton principal">Continuar</button>
+    <p class="error" role="alert"></p>
+  </form>
+  <form id="form-codigo" class="tarjeta caja-acceso" hidden autocomplete="off">
+    <h1>Código de verificación</h1>
+    <p class="sub">Escribe los 6 dígitos que muestra la aplicación del teléfono.</p>
+    <label>Código <input name="codigo" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+    <button type="submit" class="boton principal">Entrar</button>
+    <button type="button" id="volver" class="boton">Volver</button>
+    <p class="error" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <nav class="lateral">
+    <div class="marca"><img src="logo.svg" alt="" width="34" height="34"><span>Monitor RDP<small>Laboratorio UPT</small></span></div>
+    <ul id="menu"></ul>
+    <div class="quien">
+      <span id="quien"></span>
+      <button type="button" id="salir" class="boton chico">Salir</button>
+    </div>
+  </nav>
+  <main id="vista" class="vista" tabindex="-1"></main>
+</div>
+<noscript>El tablero necesita JavaScript.</noscript>
+</body>
+</html>
