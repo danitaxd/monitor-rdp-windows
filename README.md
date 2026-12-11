@@ -23,7 +23,7 @@ Une los registros de seguridad de Windows con el tráfico de red para saber qui�
 
 | Carpeta | Qué hay |
 |---|---|
-| `documentos/` | Informe final de la Unidad III y artículo IMRD, en PDF y Word (sin códigos de alumno). |
+| `documentos/` | Informe final de la Unidad III, artículo IMRD y bitácora de implementación, en PDF y Word (sin códigos de alumno). |
 | `investigacion/` | Planteamiento del problema y de la solución, y las fuentes bibliográficas en PDF por tema, con las referencias en APA 7 y su registro de verificación. |
 | `diseno/` | Diagramas finales (arquitectura, red, despliegue, flujo de datos, secuencia RDP, modelo entidad-relación y seguridad), el archivo draw.io y el prototipo de la Unidad II. |
 | `implementacion/codigo/6_ANL-RDP` | Servidor: ingesta, correlador, reglas, tablero, usuarios y sus pruebas (`pruebas/`). |
