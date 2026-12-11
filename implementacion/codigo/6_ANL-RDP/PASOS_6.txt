@@ -55,3 +55,19 @@ Usar solo cuentas ficticias. No capturar contrasenas, codigos ni la pantalla que
    Para tener datos: probar_reglas.ps1 en WIN-RDP (paso 5.1) antes de mirar Alertas.
 
 9. Al terminar las pruebas: limpiar_prueba.sql en pgAdmin (no borra usuarios ni auditoria).
+
+=== Paso 6.x: dejar todo arrancando solo (Programador de tareas, decision D-02) ===
+Antes: que el monitor funcione con iniciar_ingesta.bat / iniciar_colector.bat como siempre.
+ANL-RDP:
+ 1. Clic derecho en crear_tareas.bat > Ejecutar como administrador.
+ 2. La primera vez pide la contrasena de rdp_owner (para el respaldo) y luego la de tu usuario de Windows.
+ 3. Debe verse 127.0.0.1:8000, el 443 y una linea "ok" del respaldo. Captura para la bitacora.
+WIN-RDP:
+ 4. Clic derecho en crear_tarea_colector.bat > Ejecutar como administrador. Pide la contrasena de tu usuario.
+ 5. Deben verse las lineas del colector. Captura.
+Comprobacion:
+ 6. Reinicia ANL-RDP y WIN-RDP sin iniciar sesion. Desde CLI-RDP entra por RDP a WIN-RDP.
+ 7. En la laptop abre el tablero: la conexion nueva debe aparecer. Captura.
+ 8. Al dia siguiente: C:\respaldos debe tener diario_rdp_monitor_<fecha>.dump y C:\rdp\logs\respaldo.log una linea "ok".
+Registros: C:\rdp\logs\ingesta.log (ANL-RDP) y C:\rdp\colector\colector.log (WIN-RDP).
+Para volver a lo de antes: detener_ingesta.bat / detener_colector.bat y, en el Programador de tareas, borrar las tareas "Monitor RDP - ...".

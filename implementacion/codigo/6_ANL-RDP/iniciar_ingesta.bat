@@ -1,7 +1,7 @@
 @echo off
 rem Paso 6: deja la configuracion de nginx y la aplicacion (ingesta, correlador, reglas y tablero) en su sitio y arranca las dos.
 rem Se abre con doble clic en la consola de ANL-RDP. Si ya estaban en marcha, las para y las arranca de nuevo.
-rem Es para las pruebas; el servicio permanente se hace despues.
+rem Si existe la tarea "Monitor RDP - ingesta" (crear_tareas.bat), tambien la para: esto queda abierto a mano.
 rem No tiene contrasenas: la de rdp_app esta en C:\rdp\app\pgpass.conf (la crea configurar_clave_app.ps1).
 setlocal
 if not defined NGINX_DIR set "NGINX_DIR=C:\nginx"
@@ -11,8 +11,7 @@ set "ORIGEN=%~dp0"
 set "PGPASSFILE=%APP_DIR%\pgpass.conf"
 
 echo === 0. Parando lo que estuviera en marcha ===
-taskkill /FI "WINDOWTITLE eq FastAPI ingesta*" /T /F >nul 2>&1
-taskkill /IM nginx.exe /F >nul 2>&1
+call "%~dp0detener_ingesta.bat" silencio >nul 2>&1
 
 echo.
 echo === 1. Copiando la configuracion de nginx y los archivos de la aplicacion ===
