@@ -162,3 +162,13 @@ html { scroll-padding-top: 72px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Material del proyecto */
+.material-docs { list-style: none; padding: 0; margin: 0 0 12px; }
+.material-docs li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+.material-docs li span { white-space: nowrap; }
+#material details { border: 1px solid var(--linea); border-radius: 12px; background: var(--panel); margin-bottom: 10px; }
+#material summary { cursor: pointer; padding: 12px 16px; font-weight: 500; display: flex; justify-content: space-between; gap: 12px; }
+#material summary span { color: var(--tenue); font-weight: 400; }
+#material details ol { margin: 0; padding: 0 16px 12px 40px; font-size: .92rem; }
+#material details li { padding: 3px 0; overflow-wrap: anywhere; }
