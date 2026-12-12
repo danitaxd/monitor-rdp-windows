@@ -24,7 +24,7 @@ El monitor junta las dos fuentes, decide qué conexión de red corresponde a cad
 
 Cuatro máquinas virtuales en Hyper-V, en cuatro VLAN y sin Internet. El tráfico entre VLAN pasa por FW-RDP.
 
-![Topología del laboratorio](diseno/02_Topologia_de_red_final.png)
+![Topología del laboratorio](diseno/diagramas/02_Topologia_de_red_final.png)
 
 | Máquina | Sistema | Papel |
 |---|---|---|
@@ -64,8 +64,8 @@ Cada documento está también en Word, en la misma carpeta.
 | `documentos/` | Informe final, artículo y bitácora (sin códigos de alumno). |
 | `manuales/` | Manual de usuario y manual técnico. |
 | `presentacion/` | Diapositivas de las Unidades II y III. |
-| `investigacion/` | Planteamiento del problema y de la solución, y las fuentes en PDF por tema con sus referencias en APA 7. |
-| `diseno/` | Diagramas finales, el archivo draw.io y el prototipo de la Unidad II. |
+| `investigacion/` | Informe de investigación y diseño conceptual de la Unidad I, planteamiento del problema y de la solución, la matriz de revisión de fuentes (`matriz_revision.xlsx`) y los artículos en PDF por tema (`fuentes_bibliograficas/`) con sus referencias en APA 7. |
+| `diseno/` | `arquitectura/` (arquitectura lógica, despliegue y seguridad), `diagramas/` (red, flujo de datos, secuencia RDP, entidad-relación y el archivo draw.io), `requerimientos/` (requisitos y matriz de trazabilidad), `plan_pruebas/` (casos CP-01 a CP-09 y métricas) y el prototipo de la Unidad II. |
 | `implementacion/codigo/6_ANL-RDP` | Servidor: ingesta, correlador, reglas, tablero, usuarios y sus pruebas (`pruebas/`). |
 | `implementacion/codigo/4.3_WIN-RDP_colector` | Colector de WIN-RDP y sus pruebas Pester. |
 | `implementacion/scripts/` | Pruebas CP-01 a CP-09, pruebas de conexión, scripts de FW-RDP y el script que copia los cambios a las máquinas virtuales. |
