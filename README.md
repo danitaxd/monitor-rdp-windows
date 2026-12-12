@@ -41,7 +41,7 @@ Unirlas a mano le tomó a cuatro personas una mediana de **6 min 16 s por conexi
 ## ⚙️ Cómo funciona
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["🖥️ CLI-RDP<br/>cliente RDP"] -- "RDP 3389" --> B["🛡️ WIN-RDP<br/>servidor vigilado"]
     B -- "colector.ps1<br/>eventos + TShark" --> C["🔒 HTTPS mTLS<br/>cola en disco si cae la red"]
     C --> D["📥 ANL-RDP<br/>nginx + FastAPI"]
