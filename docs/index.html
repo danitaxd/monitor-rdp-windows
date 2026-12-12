@@ -171,7 +171,7 @@
 
         <div class="table-responsive">
           <table class="table tabla align-middle">
-            <caption>Hallazgos de la literatura y decisión que tomamos</caption>
+            <caption>Resumen del estado del arte: hallazgos de la literatura y decisión que tomamos</caption>
             <thead><tr><th scope="col">Tema</th><th scope="col">Hallazgo</th><th scope="col">Decisión de diseño</th><th scope="col">Fuentes clave</th></tr></thead>
             <tbody>
               <tr><th scope="row">Bases de RDP</th><td>El acceso remoto combina protocolo y controles de entrada.</td><td>Servidor RDP autorizado, NLA, TLS y red segmentada.</td><td>Microsoft (2018a); Souppaya y Scarfone (2016)</td></tr>
@@ -298,6 +298,20 @@
           </table>
         </div>
 
+        <h3 class="h5 mt-5">Capturas del tablero</h3>
+        <p>Tomadas en el laboratorio el 08/12/2026 con cuentas ficticias. El recorrido completo está en el manual de usuario.</p>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+          <div class="col"><a class="card h-100 diagrama" href="imagenes/capturas/resumen-analista.png" target="_blank" rel="noopener"><img class="card-img-top" src="imagenes/capturas/resumen-analista.png" alt="Resumen del analista: intentos, alertas por revisar y su prioridad" loading="lazy"><span class="card-body">Resumen del analista: intentos, alertas por revisar y su prioridad</span></a></div>
+          <div class="col"><a class="card h-100 diagrama" href="imagenes/capturas/detalle-alerta.png" target="_blank" rel="noopener"><img class="card-img-top" src="imagenes/capturas/detalle-alerta.png" alt="Alerta AL-003: 90/100, con cada regla, sus puntos y su evidencia" loading="lazy"><span class="card-body">Alerta AL-003: 90/100, con cada regla, sus puntos y su evidencia</span></a></div>
+          <div class="col"><a class="card h-100 diagrama" href="imagenes/capturas/sesion-y-red.png" target="_blank" rel="noopener"><img class="card-img-top" src="imagenes/capturas/sesion-y-red.png" alt="Sesión reconstruida: el inicio 4624 unido a su conexión de red" loading="lazy"><span class="card-body">Sesión reconstruida: el inicio 4624 unido a su conexión de red</span></a></div>
+          <div class="col"><a class="card h-100 diagrama" href="imagenes/capturas/evidencia-sesion.png" target="_blank" rel="noopener"><img class="card-img-top" src="imagenes/capturas/evidencia-sesion.png" alt="Evidencia de la sesión, incluido notepad.exe abierto dentro de ella" loading="lazy"><span class="card-body">Evidencia de la sesión, incluido notepad.exe abierto dentro de ella</span></a></div>
+          <div class="col"><a class="card h-100 diagrama" href="imagenes/capturas/estado-fuentes.png" target="_blank" rel="noopener"><img class="card-img-top" src="imagenes/capturas/estado-fuentes.png" alt="Administrador de TI: estado del colector y de la cola de ingesta" loading="lazy"><span class="card-body">Administrador de TI: estado del colector y de la cola de ingesta</span></a></div>
+          <div class="col"><a class="card h-100 diagrama" href="imagenes/capturas/auditoria.png" target="_blank" rel="noopener"><img class="card-img-top" src="imagenes/capturas/auditoria.png" alt="Responsable: auditoría de quién hizo qué, cuándo y desde dónde" loading="lazy"><span class="card-body">Responsable: auditoría de quién hizo qué, cuándo y desde dónde</span></a></div>
+        </div>
+
+        <h3 class="h5 mt-5">Video demostrativo</h3>
+        <p>Recorrido de 5 minutos: un ataque de fuerza bruta en vivo desde CLI-RDP, la alerta en el tablero y la vista de cada rol. <span class="badge estado">En preparación</span></p>
+
         <div class="row g-4 mt-1">
           <div class="col-lg-7">
             <h3 class="h5">Con qué está hecho</h3>
@@ -324,6 +338,7 @@
         <h2 id="res-titulo">Resultados</h2>
         <p class="intro">Medido en el laboratorio el 10 y 11 de diciembre de 2026, con las pruebas de aceptación de la fase 7.</p>
 
+        <h3 class="h5">Métricas obtenidas</h3>
         <div class="row g-3">
           <div class="col-md-6 col-lg-3"><div class="cifra"><b>100 %</b><span>de ataques detectados y 0 % de falsos positivos</span><small>40 escenarios etiquetados, CP-04</small></div></div>
           <div class="col-md-6 col-lg-3"><div class="cifra"><b>30 000</b><span>eventos tras 10 min sin red: 0 perdidos, 0 duplicados</span><small>CP-05</small></div></div>
@@ -338,7 +353,7 @@
           <li>El servidor rechaza al colector sin certificado o con un certificado de otra autoridad (paso 4.2), y 162 pruebas automáticas cubren el servidor.</li>
         </ul>
 
-        <h3 class="h5 mt-5">Pruebas de aceptación</h3>
+        <h3 class="h5 mt-5">Pruebas realizadas</h3>
         <div class="table-responsive">
           <table class="table tabla align-middle">
             <caption>Casos de prueba, criterio y resultado en el laboratorio</caption>
